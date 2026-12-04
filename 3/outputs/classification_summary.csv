@@ -1,0 +1,6 @@
+,value
+accuracy_val,0.967948717948718
+accuracy_test,0.9591194968553459
+macro_f1_test,0.9594027597812745
+weighted_f1_test,0.9594027597812745
+roc_auc_ovr_macro,0.9931766939598908
