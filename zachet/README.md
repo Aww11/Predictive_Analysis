@@ -85,7 +85,7 @@
 
 Для простых baseline выбор делается по среднему WAPE на четырёх окнах: seasonal naive выиграл **3 из 4** окон и показал **10,25%** против **11,70%** у среднего за 8 недель. Дополнительное сравнение с HistGradientBoosting показало, что модель с `onpromotion` даёт наименьший средний WAPE; она используется для итогового прогноза.
 
-На тех же окнах сравнивается HistGradientBoosting с календарными и лаговыми признаками: без промо-признака и с `log1p` числа товаров в промоакции. Кластеры и точки валидации одинаковы для трёх сравниваемых методов; будущие продажи не подаются в модель. Вариант с промо-признаком выбран для финального прогноза по наименьшему среднему WAPE.
+На тех же окнах сравнивается HistGradientBoosting с календарными и лаговыми признаками: без промо-признака и с `log1p` числа товаров в промоакции. Кластеры и точки валидации одинаковы для всех четырёх методов; будущие продажи не подаются в модель. Вариант с промо-признаком выбран для финального прогноза по наименьшему среднему WAPE.
 
 ## 6. Метрики и результаты валидации
 
@@ -131,10 +131,10 @@ HistGradientBoosting с `onpromotion` имеет лучший средний WAP
 - `cluster_membership.csv` — соответствие пары магазин-категория итоговой группе;
 - `cluster_summary.csv` — число рядов, магазинов и категорий, средние и суммарные прогнозы по группам;
 - `silhouette_scores.csv` — silhouette score для проверенных `k`;
-- `validation_metrics.csv` — средние метрики по методам;
-- `validation_metrics_by_fold.csv` — метрики каждого метода на каждом временном окне;
-- `validation_metrics_by_cluster.csv` — детализация метрик простых baseline по кластерам и окнам;
-- `promotion_validation_metrics.csv` и `promotion_validation_by_fold.csv` — сравнение сезонного naive и HistGradientBoosting с/без `onpromotion`.
+- `validation_metrics.csv` — средние метрики двух простых baseline;
+- `validation_metrics_by_fold.csv` — метрики простых baseline на каждом временном окне;
+- `validation_metrics_by_cluster.csv` — детализация простых baseline по кластерам и окнам;
+- `promotion_validation_metrics.csv` и `promotion_validation_by_fold.csv` — полное сравнение четырёх методов, включая HistGradientBoosting с/без `onpromotion`.
 
 ## 9. Запуск
 
